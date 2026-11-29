@@ -29,37 +29,26 @@ jobs:
       - name: Install
         run: npm ci
 
-      # The published version tracks the latest git tag, not whatever's
-      # committed in package.json — so the default here is an automatic
-      # patch bump, and it stays untagged (skipped) when a push touches
-      # nothing under src/. To ship a minor/major instead, bump the
-      # "version" field in package.json as part of the PR; a version
-      # already ahead of the latest tag is taken as-is instead of being
-      # patch-bumped.
+      # npm's latest version is the baseline and the commit it was published
+      # from (gitHead) is the diff point. A push that touches src/ ships a patch
+      # bump; to ship a minor/major, bump "version" in package.json.
       - name: Determine version
         id: version
         run: |
           set -euo pipefail
-          git fetch --tags --quiet
-
-          latest_tag="$(git tag --list 'v*.*.*' --sort=-v:refname | head -n1)"
-          if [ -z "$latest_tag" ]; then
-            base_version="0.0.0"
-            diff_ref="$(git rev-list --max-parents=0 HEAD | tail -n1)"
-          else
-            base_version="${latest_tag#v}"
-            diff_ref="$latest_tag"
-          fi
+          name="$(npm pkg get name | tr -d '"')"
+          base_version="$(npm view "$name" version 2>/dev/null || echo 0.0.0)"
+          diff_ref="$(npm view "$name" gitHead 2>/dev/null || true)"
+          git cat-file -e "${diff_ref:-none}^{commit}" 2>/dev/null || diff_ref="$(git rev-list --max-parents=0 HEAD | tail -n1)"
 
           pkg_version="$(npm pkg get version | tr -d '"')"
           highest="$(printf '%s\n%s\n' "$pkg_version" "$base_version" | sort -V | tail -n1)"
 
           if [ "$highest" = "$pkg_version" ] && [ "$pkg_version" != "$base_version" ]; then
             target_version="$pkg_version"
-            echo "Manual bump detected in package.json: $base_version -> $target_version"
+            echo "Manual bump in package.json: $base_version -> $target_version"
           else
-            src_changed="$(git diff --name-only "$diff_ref"..HEAD -- src/)"
-            if [ -z "$src_changed" ]; then
+            if [ -z "$(git diff --name-only "$diff_ref"..HEAD -- src/)" ]; then
               echo "No src/ changes since $diff_ref; nothing to publish."
               echo "publish=false" >> "$GITHUB_OUTPUT"
               exit 0
