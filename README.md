@@ -207,6 +207,15 @@ If you need the previous Node-util adapters, see the `v1` branch.
 
 - It uses the DNS list published by IANA here - https://data.iana.org/rdap/dns.json
 - The "ng" server is changed from "http://rdap.nic.net.ng/" to "https://whois.nic.net.ng/"
+- Senegal uses the registry's RDAP endpoint at `https://rdap.nic.sn/`. Its listed `/whois43/` endpoint wraps WHOIS text in JSON, including for missing names.
+
+## African ccTLD coverage
+
+The allowlist covers the 20 two-letter ccTLDs of African sovereign states with the most domains observed by DomainTools on November 28, 2026, in descending order. [DomainTools TLD counts](https://research.domaintools.com/statistics/tld-counts/)
+
+`.za`, `.ng`, `.ma`, `.ke`, `.tn`, `.cv`, `.zw`, `.tz`, `.st`, `.ly`, `.cm`, `.so`, `.dz`, `.ci`, `.bw`, `.ao`, `.ml`, `.mu`, `.mz`, `.sn`.
+
+The validator matches each registration suffix exactly. South African lookups use `.co.za`, `.org.za`, `.net.za`, or `.web.za`. Zimbabwean lookups use `.co.zw`. A lookup returns `unknown` if none of the configured providers can establish registration status. [Supported suffixes](src/tlds.json)
 
 ## Demo
 

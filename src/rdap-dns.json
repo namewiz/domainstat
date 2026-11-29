@@ -917,7 +917,7 @@
     [["select"], ["https://rdap.nic.select/"]],
     [["seven"], ["https://rdap.nic.seven/"]],
     [["sex"], ["https://rdap.nic.sex/"]],
-    [["sn"], ["https://rdap.nic.sn/whois43/"]],
+    [["sn"], ["https://rdap.nic.sn/"]],
     [["sncf"], ["https://rdap.nic.sncf/"]],
     [["sport"], ["https://rdap.nic.sport/"]],
     [["ss"], ["https://rdap.nic.ss/"]],
@@ -1184,7 +1184,7 @@
     [["tatar"], ["https://whois.nic.tatar/rdap/"]],
     [["xn--d1acj3b"], ["https://whois.nic.xn--d1acj3b/rdap/"]],
     [["sr"], ["https://whois.sr/rdap/"]],
-    [["tz"], ["https://whois.tznic.or.tz/rdap/"]],
+    [["tz"], ["https://rdap.tznic.or.tz/"]],
     [["fj"], ["https://www.rdap.fj/"]]
   ],
   "version": "1.0"
