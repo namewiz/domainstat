@@ -1103,6 +1103,8 @@
     [["gy"], ["https://rdap.registry.gy/"]],
     [["hiphop"], ["https://rdap.registry.hiphop/rdap/"]],
     [["kfh", "xn--ngbe9e0a"], ["https://rdap.registry.kfh/rdap/"]],
+    [["property"], ["https://rdap.registry.click/rdap/"]],
+    [["gift"], ["https://rdap.registry.gift/rdap/"]],
     [["love"], ["https://rdap.registry.love/rdap/"]],
     [["music"], ["https://rdap.registryservices.music/rdap/"]],
     [["rw"], ["https://rdap.ricta.org.rw/"]],
@@ -1119,21 +1121,7 @@
     [["th", "xn--o3cw4h"], ["https://rdap.thains.co.th/"]],
     [["to"], ["https://rdap.tonicregistry.to/rdap/"]],
     [
-      [
-        "click",
-        "country",
-        "diy",
-        "food",
-        "gift",
-        "hiv",
-        "lifestyle",
-        "link",
-        "living",
-        "property",
-        "sexy",
-        "trust",
-        "vana"
-      ],
+      ["click", "country", "diy", "food", "hiv", "lifestyle", "link", "living", "sexy", "trust", "vana"],
       ["https://rdap.tucowsregistry.net/rdap/"]
     ],
     [["xn--mxtq1m"], ["https://rdap.twnic.tw/rdap/"]],
